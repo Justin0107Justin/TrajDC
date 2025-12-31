@@ -1,0 +1,57 @@
+datasets:
+  porto:
+    traj_data: "../data/dataset/porto/porto_coord_10000.pkl"
+    data_range:
+      mean_lat: 41.16472526450768
+      mean_lon: -8.620352509402363
+      std_lat: 0.03251428082044641
+      std_lon: 0.03428580177151251
+    dis_matrix:
+      dtw: "../data/dataset/porto/dis_matrix_dtw_10k.pkl"
+      haus: "../data/dataset/porto/dis_matrix_haus_10k.pkl"
+      fret: "../data/dataset/porto/dis_matrix_dfrec_10k.pkl"
+  
+  geolife:
+    traj_data: "../data/dataset/geolife/geolife_coord_10000.pkl"
+    data_range:
+      mean_lon: 116.35826234985483
+      mean_lat: 39.9838625668318
+      std_lon: 0.06344818227155774
+      std_lat: 0.05062172693897655
+    dis_matrix:
+      dtw: "../data/dataset/geolife/dis_matrix_dtw_10k.pkl"
+      haus: "../data/dataset/geolife/dis_matrix_haus_10k.pkl"
+      fret: "../data/dataset/geolife/dis_matrix_dfrec_10k.pkl"
+  
+  tdrive:
+    traj_data: "../data/dataset/tdrive/tdrive_coord_10000.pkl"
+    data_range:
+      mean_lon: 116.39907654383447
+      mean_lat: 39.928463888002206
+      std_lon: 0.0919227421510489
+      std_lat: 0.0736084645534069
+    dis_matrix:
+      dtw: "../data/dataset/tdrive/dis_matrix_dtw_10k.pkl"
+      haus: "../data/dataset/tdrive/dis_matrix_haus_10k.pkl"
+      fret: "../data/dataset/tdrive/dis_matrix_dfrec_10k.pkl"
+      erp: "../data/dataset/tdrive/dis_matrix_erp_10k.pkl"
+
+model: 
+
+  SIMformer:
+    lr_teacher: 0.5
+    hidden_dim: 128
+    num_layers: 1
+    n_heads: 16
+    pos_encoding: "learnable"
+    
+  LSTM:
+    lr_teacher: 0.01
+    hidden_dim: 128
+    hidden_size: 128
+    num_layers: 2
+    bidirectional: False
+    pos_encoding: "learnable"
+  
+
+
